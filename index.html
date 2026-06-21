@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Brown | Premium Coffee Shop</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Brew & Brown</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <!-- Hero Background Image (via CSS) -->
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="headline">จองโต๊ะล่วงหน้า รับประกันที่นั่งสุดชิล</h1>
+                <p class="sub-headline">สัมผัสบรรยากาศอบอุ่นและกลิ่นหอมของกาแฟพรีเมียมจากเรา</p>
+            </div>
+            
+            <!-- Booking Form Card -->
+            <div class="booking-card">
+                <h2>จองคิวของคุณ</h2>
+                <form id="bookingForm" class="booking-form">
+                    
+                    <div class="form-group">
+                        <label for="date">วันที่</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="time">รอบเวลา</label>
+                            <select id="time" name="time" required>
+                                <option value="" disabled selected>เลือกรอบเวลา</option>
+                                <option value="10:00 - 11:30 น.">10:00 - 11:30 น.</option>
+                                <option value="11:30 - 13:00 น.">11:30 - 13:00 น.</option>
+                                <option value="13:00 - 14:30 น.">13:00 - 14:30 น.</option>
+                                <option value="14:30 - 16:00 น.">14:30 - 16:00 น.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">จำนวนท่าน</label>
+                            <select id="guests" name="guests" required>
+                                <option value="" disabled selected>เลือกจำนวน</option>
+                                <option value="1">1 ท่าน</option>
+                                <option value="2">2 ท่าน</option>
+                                <option value="3">3 ท่าน</option>
+                                <option value="4">4 ท่าน</option>
+                                <option value="5+">5 ท่านขึ้นไป</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">ชื่อ-นามสกุล</label>
+                        <input type="text" id="name" name="name" placeholder="ชื่อของคุณ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="phone" name="phone" placeholder="08X-XXX-XXXX" pattern="[0-9]{9,10}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">หมายเหตุ (ถ้ามี)</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="ความต้องการพิเศษ เช่น ขอเก้าอี้เด็ก, โซนริมหน้าต่าง"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">ยืนยันการจองโต๊ะ</button>
+                    
+                    <div id="successMessage" class="success-message hidden">
+                        ✓ ทำรายการจองสำเร็จ!<br>
+                        เลขอ้างอิง: <strong id="bookingIdDisplay"></strong><br>
+                        เราจะติดต่อกลับเพื่อยืนยันอีกครั้ง
+                    </div>
+                    
+                    <div id="errorMessage" class="error-message hidden">
+                        เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Brew & Brown. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
